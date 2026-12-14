@@ -81,7 +81,7 @@ export const stylelintConfigStylistic = {
 		"@stylistic/block-closing-brace-empty-line-before": never,
 		"@stylistic/block-closing-brace-newline-after": always,
 		"@stylistic/block-closing-brace-newline-before": always,
-		"@stylistic/block-closing-brace-space-after": alwaysSingleLine,
+		"@stylistic/block-closing-brace-space-after": null,
 		"@stylistic/block-closing-brace-space-before": alwaysSingleLine,
 		"@stylistic/block-opening-brace-newline-after": always,
 		"@stylistic/block-opening-brace-newline-before": null,
@@ -110,7 +110,8 @@ export const stylelintConfigStylistic = {
 		"@stylistic/media-feature-colon-space-after": always,
 		"@stylistic/media-feature-colon-space-before": never,
 		"@stylistic/media-feature-name-case": lowerCase,
-		"@stylistic/media-feature-parentheses-space-inside": never,
+		// https://github.com/stylelint-stylistic/stylelint-stylistic/issues/753
+		"@stylistic/media-feature-parentheses-space-inside": null,
 		"@stylistic/media-feature-range-operator-space-after": always,
 		"@stylistic/media-feature-range-operator-space-before": always,
 
@@ -122,7 +123,7 @@ export const stylelintConfigStylistic = {
 
 		/* == at rule == */
 		"@stylistic/at-rule-name-case": lowerCase,
-		"@stylistic/at-rule-name-newline-after": alwaysMultiLine,
+		"@stylistic/at-rule-name-newline-after": null,
 		"@stylistic/at-rule-name-space-after": always,
 		"@stylistic/at-rule-semicolon-newline-after": always,
 		"@stylistic/at-rule-semicolon-space-before": never,

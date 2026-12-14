@@ -1,14 +1,14 @@
-// const test = {
-// 	a: 3,
-// };
+const test = {
+	a: 3,
+};
 
-@Module({
-	imports: [],
-	controllers: [
-		AppController,
-	],
-	providers: [
-		AppService,
-	],
-})
-export class AppModule {}
+// @Module({
+// 	imports: [],
+// 	controllers: [
+// 		AppController,
+// 	],
+// 	providers: [
+// 		AppService,
+// 	],
+// })
+// export class AppModule {}

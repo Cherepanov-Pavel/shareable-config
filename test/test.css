@@ -1,5 +1,32 @@
 .class {
-	color: #00;
+	color: #000000;
+
+	@media (
+		( width >= 768px )
+		and ( width <= 1440px )
+		and ( height >= 600px )
+		and ( orientation: landscape )
+		and ( aspect-ratio >= 4/3 )
+		and ( resolution >= 1dppx )
+		and ( hover: hover )
+		and ( pointer: fine )
+		and ( prefers-color-scheme: dark )
+		and ( prefers-reduced-motion: no-preference )
+	) {
+		.test {
+			color: #000000;
+		}
+	}
+
+	@media ( width: 360px ) {
+		div {
+			color: #000000;
+		}
+	}
+}
+
+.test {
+	width: 10px;
 }
 
 /* TODO:
