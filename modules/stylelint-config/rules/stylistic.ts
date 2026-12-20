@@ -110,8 +110,7 @@ export const stylelintConfigStylistic = {
 		"@stylistic/media-feature-colon-space-after": always,
 		"@stylistic/media-feature-colon-space-before": never,
 		"@stylistic/media-feature-name-case": lowerCase,
-		// https://github.com/stylelint-stylistic/stylelint-stylistic/issues/753
-		"@stylistic/media-feature-parentheses-space-inside": null,
+		"@stylistic/media-feature-parentheses-space-inside": neverSingleLine,
 		"@stylistic/media-feature-range-operator-space-after": always,
 		"@stylistic/media-feature-range-operator-space-before": always,
 
