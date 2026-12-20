@@ -7,6 +7,12 @@ import {
 import {
 	getPkgJson,
 } from "@/modules/shared/utils/package-json";
+import {
+	arrayFilter,
+} from "@/modules/shared/utils/typescript/array";
+import {
+	objectKeys,
+} from "@/modules/shared/utils/typescript/object";
 
 const pkgJson = getPkgJson();
 const excludedCommands = [
@@ -17,22 +23,13 @@ const excludedCommands = [
 	remove after 3.0.0
 	*/
 	"get-all",
-];
-// type AllCommands = keyof typeof pkgJson.bin;
-// type Command = Exclude<AllCommands, typeof excludedCommands[number]>;
-const commands = (
-	Object.keys(
+] as const;
+const commands = arrayFilter(
+	objectKeys(
 		pkgJson.bin,
-	)
-	.filter((command) => {
-		return !excludedCommands.includes(
-			command,
-		);
-	})
+	),
+	excludedCommands,
 );
-// const {
-// 	setup, update, "set-env": setEnv, ...commands
-// } = pkgJson.bin;
 
 for (const command of commands) {
 	try {
@@ -43,24 +40,10 @@ for (const command of commands) {
 		]);
 	} catch {
 		console.error(
-			`\nОшибка при выполнении команды: ${command}\n`,
+			`\nAn unexpected error occurred while executing the command: ${command}\n`,
 		);
 		process.exit(
 			1,
 		);
 	}
 }
-// commands.forEach((cmd) => {
-// 	const result = spawnSync("npx", [
-// 		"-p",
-// 		pkgJson.name,
-// 		cmd,
-// 	], {
-// 		stdio: "inherit",
-// 	});
-// 	if (result.status !== 0) {
-// 		console.error(`\nОшибка при выполнении команды: ${cmd}`);
-// 		hasError = true;
-// 	}
-// });
-// console.log(hasError);

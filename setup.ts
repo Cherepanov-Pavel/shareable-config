@@ -13,6 +13,7 @@ const commands = [
 	"set-env",
 	"update",
 ];
+
 for (const command of commands) {
 	try {
 		await spawnAsync("npx", [
