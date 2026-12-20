@@ -59,7 +59,8 @@
 		"lint:js:fix": "npm run lint:js -- --fix",
 		"lint:css": "stylelint \"./**/*.{css,vue,astro}\" --ignore-path .gitignore --formatter verbose",
 		"lint:css:fix": "npm run lint:css -- --fix",
-		"prepack": "vite build",
+		"build": "vite build",
+		"prepack": "npm run build",
 		"vite-node": "vite-node --config vite.config.ts",
 		"tarball": "npm run vite-node -- ./test/projects/create-lib-tarball.ts",
 		"test-project": "npm run vite-node -- ./test/projects/create-astro-project.ts"
@@ -89,9 +90,9 @@
 	"devDependencies": {
 		"@types/fs-extra": "11.0.4",
 		"@types/node": "26.6.5",
-		"rolldown-plugin-dts": "0.28.8",
+		"rolldown-plugin-dts": "0.31.3",
 		"typescript": "6.0.3",
-		"vite": "8.3.4",
+		"vite": "8.4.4",
 		"vite-node": "6.0.0"
 	}
 }

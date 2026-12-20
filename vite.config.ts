@@ -13,7 +13,9 @@ import {
 import {
 	generatedFilePathList,
 } from "./modules/shared/constants/file.ts";
-import pkgJson from "./package.json" with {type: "json"};
+import pkgJson from "./package.json" with {
+	type: "json",
+};
 import {
 	readdirSync,
 } from "node:fs";
@@ -35,7 +37,9 @@ export default defineConfig({
 		lib: {
 			entry: [
 				...(
-					Object.values(pkgJson.bin)
+					Object.values(
+						pkgJson.bin,
+					)
 					.map((path) => {
 						return (
 							path
@@ -45,20 +49,27 @@ export default defineConfig({
 					})
 				),
 				...(
-					Object.values(pkgJson.exports)
+					Object.values(
+						pkgJson.exports,
+					)
 					.flatMap((libExport) => {
 						const replacedImport = (
 							libExport.import
 							.replace("dist/", "")
 						);
-						const isPathHaveWildcard = libExport.import.includes("*");
+						const isPathHaveWildcard = libExport.import.includes(
+							"*",
+						);
 						if (!isPathHaveWildcard) {
 							return (
 								replacedImport
 								.replace(/\.js/u, ".ts")
 							);
 						}
-						const dirName = replacedImport.replace(/\/\*\.\p{Letter}+$/u, "");
+						const dirName = replacedImport.replace(
+							/\/\*\.\p{Letter}+$/u,
+							"",
+						);
 						const files = (
 							readdirSync(dirName, {
 								withFileTypes: true,
@@ -69,7 +80,10 @@ export default defineConfig({
 						);
 
 						return files.map((file) => {
-							return join(dirName, file.name);
+							return join(
+								dirName,
+								file.name,
+							);
 						});
 					})
 				),
@@ -91,7 +105,13 @@ export default defineConfig({
 					this.emitFile({
 						type: "asset",
 						fileName: `${filePath}.example`,
-						source: await readFile(join(import.meta.dirname, filePath), "utf8"),
+						source: await readFile(
+							join(
+								import.meta.dirname,
+								filePath,
+							),
+							"utf8",
+						),
 					});
 				});
 			},
