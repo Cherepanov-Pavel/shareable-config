@@ -3,6 +3,9 @@ import {
 	OFF,
 	WARN,
 } from "@/modules/eslint-config/constants/severity";
+import {
+	jsRules,
+} from "@/modules/eslint-config/rules/javascript";
 
 
 export const vuePossibleProblemRules = {
@@ -192,7 +195,7 @@ export const vuePossibleProblemRules = {
 		ERROR,
 	],
 	"vue/no-unused-vars": [
-		ERROR,
+		jsRules["no-unused-vars"][0],
 	],
 	"vue/no-use-v-else-with-v-for": [
 		ERROR,
